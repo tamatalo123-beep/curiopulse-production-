@@ -1,0 +1,21 @@
+{
+  "name": "curiopulse-remotion-starter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts CurioPulseShort out/curiopulse-short.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "18.2.79",
+    "@types/react-dom": "18.2.25",
+    "typescript": "5.7.3"
+  }
+}
