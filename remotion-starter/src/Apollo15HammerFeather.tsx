@@ -2,12 +2,12 @@ import React from "react";
 import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate } from "remotion";
 
 const scenes = [
-  { from: 0, duration: 150, kicker: "APOLLO 15 · 1971", title: "A HAMMER.\nA FEATHER.\nONE MOON.", note: "What happens when you drop both?" },
-  { from: 150, duration: 300, kicker: "THE EXPERIMENT", title: "DAVID SCOTT\nPUT IT TO THE TEST.", note: "Apollo 15 commander · August 2, 1971" },
-  { from: 450, duration: 330, kicker: "WATCH CLOSELY", title: "RELEASED\nAT THE SAME TIME.", note: "Two objects. Very different masses." },
-  { from: 780, duration: 360, kicker: "THE RESULT", title: "THEY HIT\nTOGETHER.", note: "Just as Galileo's idea predicted." },
-  { from: 1140, duration: 390, kicker: "THE SCIENCE", title: "THE MOON HAS\nGRAVITY —\nNOT MUCH AIR.", note: "No meaningful air resistance to slow the feather." },
-  { from: 1530, duration: 270, kicker: "THE TAKEAWAY", title: "IN A VACUUM,\nMASS DOESN'T\nSET THE FALLING SPEED.", note: "Earth's air is what makes the difference." },
+  { from: 0, duration: 150, kicker: "APOLLO 15 · 1971", title: "A HAMMER.\nA FEATHER.\nONE MOON.", note: "Would they fall at the same speed?" },
+  { from: 150, duration: 270, kicker: "THE EXPERIMENT", title: "DAVID SCOTT\nHAD BOTH.", note: "A feather in his left hand. A hammer in his right." },
+  { from: 420, duration: 420, kicker: "GALILEO'S QUESTION", title: "DO HEAVY AND\nLIGHT OBJECTS\nFALL THE SAME?", note: "On Earth, air resistance can fool your eyes." },
+  { from: 840, duration: 330, kicker: "WATCH CLOSELY", title: "RELEASED\nTOGETHER.", note: "The Moon gives us a near-vacuum test." },
+  { from: 1170, duration: 210, kicker: "THE RESULT", title: "SAME TIME.\nSAME LANDING.", note: "The hammer and feather reached the surface together." },
+  { from: 1380, duration: 420, kicker: "THE SCIENCE", title: "THE MOON HAS\nGRAVITY —\nALMOST NO AIR.", note: "Without air resistance, both accelerate equally." },
 ];
 
 const Overlay: React.FC<{ kicker: string; title: string; note: string; duration: number }> = ({ kicker, title, note, duration }) => {
@@ -25,7 +25,7 @@ const Overlay: React.FC<{ kicker: string; title: string; note: string; duration:
 
 export const Apollo15HammerFeather: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#07111d", color: "white", fontFamily: "Arial, sans-serif" }}>
-    <OffthreadVideo src={staticFile("apollo15-hammer-feather.mp4")} startFrom={0} endAt={1800} volume={0.35} style={{ position: "absolute", width: "100%", height: 810, top: 520, objectFit: "contain", backgroundColor: "#02070c" }} />
+    <OffthreadVideo src={staticFile("apollo15-hammer-feather.mp4")} startFrom={600} endAt={2400} volume={0.35} style={{ position: "absolute", width: "100%", height: 810, top: 520, objectFit: "contain", backgroundColor: "#02070c" }} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,10,18,.92) 0%, rgba(4,10,18,.18) 32%, rgba(4,10,18,.10) 66%, rgba(4,10,18,.94) 100%)" }} />
     <div style={{ position: "absolute", left: 70, right: 70, top: 470, height: 2, background: "rgba(141,231,208,.6)" }} />
     <div style={{ position: "absolute", left: 70, right: 70, top: 1370, height: 2, background: "rgba(141,231,208,.6)" }} />
