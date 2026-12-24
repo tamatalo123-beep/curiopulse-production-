@@ -1,0 +1,33 @@
+name: CurioPulse Build Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "remotion-starter/**"
+      - ".github/workflows/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: remotion-starter
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion-starter/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: TypeScript check
+        run: npx tsc --noEmit
+      - name: Remotion bundle check
+        run: npx remotion bundle src/index.ts --out-dir /tmp/curiopulse-bundle
