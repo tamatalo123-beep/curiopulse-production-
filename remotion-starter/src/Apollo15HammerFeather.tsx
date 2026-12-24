@@ -23,6 +23,27 @@ const Overlay: React.FC<{ kicker: string; title: string; note: string; duration:
   );
 };
 
+const ComparisonGraphic: React.FC = () => {
+  const frame = useCurrentFrame();
+  const opacity = interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const rise = interpolate(frame, [0, 18], [34, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const card: React.CSSProperties = { flex: 1, minHeight: 240, padding: "26px 24px", borderRadius: 24, background: "rgba(15,31,47,.94)", border: "1px solid rgba(141,231,208,.45)", boxShadow: "0 16px 36px rgba(0,0,0,.28)" };
+  return (
+    <div style={{ position: "absolute", top: 1450, left: 72, right: 72, display: "flex", gap: 22, opacity, transform: `translateY(${rise}px)`, fontFamily: "Arial, sans-serif", color: "#f7f8f5" }}>
+      <div style={card}>
+        <div style={{ color: "#8de7d0", fontSize: 22, fontWeight: 800, letterSpacing: 4 }}>EARTH</div>
+        <div style={{ marginTop: 18, fontSize: 31, fontWeight: 900 }}>AIR DRAG</div>
+        <div style={{ marginTop: 12, fontSize: 23, lineHeight: 1.2, color: "#d6e1e8" }}>Air pushes against the feather and slows its fall.</div>
+      </div>
+      <div style={card}>
+        <div style={{ color: "#8de7d0", fontSize: 22, fontWeight: 800, letterSpacing: 4 }}>MOON</div>
+        <div style={{ marginTop: 18, fontSize: 31, fontWeight: 900 }}>NO AIR DRAG</div>
+        <div style={{ marginTop: 12, fontSize: 23, lineHeight: 1.2, color: "#d6e1e8" }}>Both objects accelerate equally under gravity.</div>
+      </div>
+    </div>
+  );
+};
+
 export const Apollo15HammerFeather: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#07111d", color: "white", fontFamily: "Arial, sans-serif" }}>
     <OffthreadVideo src={staticFile("apollo15-hammer-feather.mp4")} startFrom={600} endAt={2400} volume={0.35} style={{ position: "absolute", width: "100%", height: 810, top: 520, objectFit: "contain", backgroundColor: "#02070c" }} />
@@ -30,6 +51,7 @@ export const Apollo15HammerFeather: React.FC = () => (
     <div style={{ position: "absolute", left: 70, right: 70, top: 470, height: 2, background: "rgba(141,231,208,.6)" }} />
     <div style={{ position: "absolute", left: 70, right: 70, top: 1370, height: 2, background: "rgba(141,231,208,.6)" }} />
     {scenes.map((scene) => <Sequence key={scene.from} from={scene.from} durationInFrames={scene.duration}><Overlay kicker={scene.kicker} title={scene.title} note={scene.note} duration={scene.duration} /></Sequence>)}
+    <Sequence from={1380} durationInFrames={420}><ComparisonGraphic /></Sequence>
     <div style={{ position: "absolute", bottom: 54, left: 0, right: 0, textAlign: "center", fontSize: 20, color: "rgba(231,240,244,.65)", letterSpacing: 4 }}>CURIOSITY, IN MOTION</div>
   </AbsoluteFill>
 );
