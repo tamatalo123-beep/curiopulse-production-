@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts CurioPulseShort out/curiopulse-short.mp4"
+    "render": "remotion render src/index.ts CurioPulseShort out/curiopulse-short.mp4",
+    "render:apollo15": "remotion render src/index.ts Apollo15HammerFeather out/apollo15-hammer-feather-short.mp4 --codec=h264"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",
